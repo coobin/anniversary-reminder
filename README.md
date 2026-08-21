@@ -203,3 +203,7 @@ test/                Node.js 测试
 - 只在受信任的反向代理后暴露服务
 - 为 LDAPS 保持证书校验，除非是在明确隔离的测试环境
 - 公共仓库只保留 `.env.example` 中的示例值
+
+## 许可证
+
+本项目采用 [MIT License](LICENSE) 开源。

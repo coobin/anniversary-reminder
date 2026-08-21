@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "LDAP-backed employee work anniversary reminders",
+  "license": "MIT",
   "scripts": {
     "start": "node src/server.js",
     "test": "node --test --test-concurrency=1 test/*.test.js"
