@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b32">
+    <title>承心同行 · 入职周年提醒</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="承心同行首页">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><strong>承心同行</strong><small>TOGETHER · ANNIVERSARIES</small></span>
+        </a>
+        <div class="account-tools">
+          <span id="account-label" class="account-label"></span>
+          <a class="quiet-link" href="/auth/logout">退出</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero-card">
+          <div class="hero-copy">
+            <p class="eyebrow">PEOPLE MOMENTS · 2026</p>
+            <h1>纪念每一次加入，<br><em>也庆祝每一次成长。</em></h1>
+          </div>
+          <div class="hero-count" aria-label="未来30天的周年数量">
+            <span id="event-count">—</span>
+            <small>未来30天<br>与你有关</small>
+          </div>
+          <div class="orbit-rail" id="orbit-rail" aria-label="未来周年节点"></div>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel focus-panel" aria-labelledby="focus-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">01 · FOCUS</p>
+                <h2 id="focus-title">你正在关注</h2>
+              </div>
+              <button id="clear-targets" class="text-button" type="button">清空</button>
+            </div>
+            <p class="panel-intro">搜索后勾选。部门默认包含下级部门，员工调动后会自动更新。</p>
+
+            <div class="picker-tabs" role="tablist" aria-label="提醒对象类型">
+              <button class="picker-tab is-active" data-tab="employee" role="tab" aria-selected="true">员工</button>
+              <button class="picker-tab" data-tab="department" role="tab" aria-selected="false">部门</button>
+            </div>
+            <label class="search-field">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="directory-search" type="search" autocomplete="off" placeholder="搜索姓名或部门" aria-label="搜索员工或部门">
+              <kbd>⌘ K</kbd>
+            </label>
+            <div id="directory-results" class="directory-results" aria-live="polite"></div>
+
+            <div class="selected-header"><span>已选范围</span><span id="selected-count" class="count-pill">0</span></div>
+            <div id="selected-targets" class="selected-targets"></div>
+            <p id="save-target-status" class="inline-status" role="status"></p>
+          </section>
+
+          <section class="panel settings-panel" aria-labelledby="settings-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">02 · RHYTHM</p>
+                <h2 id="settings-title">提醒节奏</h2>
+              </div>
+              <span class="status-dot"><i></i>自动运行</span>
+            </div>
+            <p class="panel-intro">把通知调成你会真正打开的节奏。多人同一天会合并为一封摘要。</p>
+
+            <div class="setting-block">
+              <div class="setting-label"><span>提前多久</span><small>可多选</small></div>
+              <div id="lead-days" class="choice-row" role="group" aria-label="提前天数">
+                <button class="choice-chip" data-days="30" type="button">30天</button>
+                <button class="choice-chip" data-days="14" type="button">14天</button>
+                <button class="choice-chip is-selected" data-days="7" type="button">7天</button>
+                <button class="choice-chip is-selected" data-days="1" type="button">1天</button>
+                <button class="choice-chip" data-days="0" type="button">当天</button>
+              </div>
+            </div>
+
+            <div class="setting-block setting-split">
+              <label><span>发送时间</span><select id="send-time" aria-label="发送时间"></select></label>
+              <label><span>周末提醒</span><select id="weekend-rule" aria-label="周末提醒规则"><option value="friday">提前到周五</option><option value="exact">按自然日</option></select></label>
+            </div>
+            <label class="toggle-row"><span><strong>开启我的提醒</strong><small>关闭后不会再收到邮件</small></span><input id="enabled-toggle" type="checkbox"><i class="toggle-ui" aria-hidden="true"></i></label>
+            <div class="settings-actions">
+              <button id="save-preferences" class="primary-button" type="button">保存提醒设置</button>
+              <button id="send-test" class="secondary-button" type="button">发一封测试邮件</button>
+            </div>
+            <p id="preference-status" class="inline-status" role="status"></p>
+            <div class="privacy-note"><span aria-hidden="true">✦</span><p>提醒是私密邮件，只有你能看到自己订阅的范围。员工原始入职日期不会出现在选择器里。</p></div>
+          </section>
+        </div>
+
+        <section class="panel upcoming-panel" aria-labelledby="upcoming-title">
+          <div class="panel-heading">
+            <div><p class="eyebrow">03 · UPCOMING</p><h2 id="upcoming-title">接下来会发生什么</h2></div>
+            <span id="sync-label" class="sync-label">正在更新目录…</span>
+          </div>
+          <div id="upcoming-list" class="upcoming-list" aria-live="polite"></div>
+        </section>
+
+        <section id="admin-panel" class="panel admin-panel is-hidden" aria-labelledby="admin-title">
+          <div class="panel-heading"><div><p class="eyebrow">ADMIN · CONTROL ROOM</p><h2 id="admin-title">系统状态</h2></div><button id="run-sync" class="secondary-button" type="button">现在更新目录</button></div>
+          <div class="admin-stats"><div><strong id="admin-employees">—</strong><span>在职员工</span></div><div><strong id="admin-departments">—</strong><span>部门</span></div><div><strong id="admin-last-sync">—</strong><span>最近同步</span></div></div>
+          <div class="admin-access">
+            <div class="admin-access-heading">
+              <div><strong>登录范围</strong><p id="login-access-summary">默认所有在职员工都可登录。</p></div>
+              <span id="login-access-status" class="inline-status" role="status"></span>
+            </div>
+            <div class="login-access-modes" role="group" aria-label="登录范围模式">
+              <button class="choice-chip is-selected" data-login-mode="all" type="button">所有在职员工</button>
+              <button class="choice-chip" data-login-mode="allowlist" type="button">仅指定人员</button>
+            </div>
+            <div id="login-access-picker" class="login-access-picker is-hidden">
+              <label class="search-field">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input id="login-access-search" type="search" autocomplete="off" placeholder="搜索允许登录的员工" aria-label="搜索允许登录的员工">
+              </label>
+              <div id="login-access-results" class="directory-results access-results" aria-live="polite"></div>
+              <div class="selected-header"><span>已允许登录</span><span id="login-access-selected-count" class="count-pill">0</span></div>
+              <div id="login-access-selected" class="selected-targets"></div>
+            </div>
+            <button id="save-login-access" class="primary-button" type="button">保存登录范围</button>
+          </div>
+          <div id="admin-logs" class="admin-logs"></div>
+        </section>
+      </main>
+      <footer><span>承心同行 · 入职周年提醒</span><span id="footer-year"></span></footer>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

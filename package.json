@@ -1,0 +1,19 @@
+{
+  "name": "anniversary-reminder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LDAP-backed employee work anniversary reminders",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20 <27"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "ldapts": "^8.0.1",
+    "nodemailer": "^9.0.5",
+    "openid-client": "^6.8.1"
+  }
+}

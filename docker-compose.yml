@@ -1,0 +1,13 @@
+services:
+  anniversary-reminder:
+    build: .
+    container_name: anniversary-reminder
+    ports:
+      - "${PORT:-8092}:${PORT:-8092}"
+    environment:
+      TZ: Asia/Shanghai
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    restart: always
